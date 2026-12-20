@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Inverse kinematics, drawn in Excalidraw and acted out by an SO-101 arm running the same solver.">
+  <meta property="og:title" content="Inverse kinematics · Kuan Yi Wang">
+  <meta property="og:description" content="Inverse kinematics, drawn in Excalidraw and acted out by an SO-101 arm running the same solver.">
+  <title>Inverse kinematics · Kuan Yi Wang</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="modulepreload" href="./vendor/three.module.min.js">
+  <link rel="stylesheet" href="./style.css?v=20261220-a">
+  <script type="module" src="./main.js?v=20261220-a"></script>
+</head>
+<body>
+  <h1 class="sr-only">Inverse kinematics</h1>
+  <main class="workspace">
+    <section class="stage" id="stage" role="group" aria-label="SO-101 arm in 3D, acting out the highlighted part of the drawing. Drag to orbit, right-drag or use two fingers to pan, scroll or pinch to zoom.">
+      <button class="icon" id="recenter" type="button" aria-label="Back to the scripted camera" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.4h4.4"/></svg></button>
+    </section>
+    <section class="board" id="board" aria-label="The drawing">
+      <div class="viewport" id="viewport">
+        <img id="art" draggable="false" alt="">
+        <svg class="veil" aria-hidden="true"><defs><mask id="holes"><rect width="100%" height="100%" fill="#fff"/><path id="cut" fill="#000"/></mask></defs><rect id="veil" width="100%" height="100%" fill="#ffffff" mask="url(#holes)"/><path id="hint"/></svg>
+      </div>
+      <button class="icon" id="whole" type="button" aria-label="Show the whole drawing"><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="back" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+      <div class="player" role="group" aria-label="Playback">
+        <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+        <button class="icon" id="prev" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="icon" id="play" type="button" aria-label="Pause"><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+        <button class="icon" id="next" type="button" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">Made by <a href="https://www.kuant.space" target="_blank" rel="noopener">Kuan Yi Wang</a> with <span role="img" aria-label="love">❤️</span></footer>
+  <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
+  <noscript><img src="./assets/visuals.svg" alt="Inverse kinematics, drawn in Excalidraw" style="width:100%"></noscript>
+</body>
+</html>
