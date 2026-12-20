@@ -56,8 +56,8 @@ const square = (i, o, u, v, s, p) => p > .01 && i.path([add(o, u, s), add(add(o,
 
 // ---- Jacobian columns: the table's column and its little arm, lit together ----
 const COLS = [[1149, 1180, 92, 168], [1251, 1180, 84, 160], [1339, 1178, 94, 170], [1447, 1180, 92, 168], [1542, 1178, 98, 170]];
-// base and links, then the raised hand, which clears the label of the arm before it
-const MINI = [[874, 1447, 178, 182], [1064, 1447, 178, 182], [1246, 1447, 178, 182], [1420, 1447, 178, 182], [1592, 1447, 180, 182]].map(b => [b, [b[0] + 44, 1392, 160, 62]]);
+// links and x axis, then the base with its +y, then the raised hand; together they miss the labels of the arms next door
+const MINI = [948.8, 1118.7, 1288.1, 1461.1, 1633.7].map(x => [[x - 27, 1447, 161, 136], [x - 81, 1578, 127, 54], [x + 40, 1394, 122, 58]]);
 const columnShots = [{ t: [.17, .02, .14], az: -122, el: 42, r: .27 }, { ...SIDE, t: [.25, 0, .16], r: .245 }, { ...SIDE, t: [.26, 0, .19], r: .19 }, near([.31, 0, .24], .15), near([.34, 0, .27], .12, -128, 14)];
 const columnBeats = COLS.map((col, j) => ({
   id: `column-${j}`, name: `Jacobian column ${j}`, dur: j === 4 ? 6 : 4.6, view: [845, 1050, 975, 630],
@@ -142,19 +142,20 @@ export const beats = [
     } },
 
   // 2a. Get All Joint Angles
-  { id: 'top', name: 'Top view: the base yaws', dur: 7, view: [213, 322, 712, 520], holes: [[240, 380, 372, 110], [300, 470, 72, 82], [228, 800, 696, 34]], arm: .6, skel: 1, target: T, shot: TOP,
+  { id: 'top', name: 'Top view: the base yaws', dur: 7, view: [213, 322, 712, 520], holes: [[240, 380, 372, 134], [228, 800, 696, 34]], arm: .6, skel: 1, target: T, shot: TOP,
     q: t => [.62 * Math.sin(Math.max(0, t - 1.1) * 1.5), ...Q0.slice(1)],
     draw(i, k, t) {
       const c = [GROUND[0], 0, .12];
       i.path(arc(c, X, Y, .062, .4, 6.75, 46), { w: 3.4, p: on(t, .2, .9), key: 'base' });
-      i.arrow(c, add(c, X, .37), { c: C.green, w: 3.4, p: on(t, .5), key: 'x' });
+      i.arrow(c, add(c, X, .37), { c: C.green, w: 3.4, p: on(t, .5), key: 'x' }); i.arrow(c, add(c, Y, .17), { c: C.green, w: 3.4, p: on(t, .5), key: 'y' });
+      i.ring(k.p[1], { key: 'ring1' }); i.dot(k.p[1], { fill: C.green, w: 0, px: 2.8, a: on(t, .5) });
       i.path(arc(c, scale(X, -1), scale(Y, -1), .096, -.75, .75), { w: 4, heads: 'both', p: on(t, .9), key: 'yaw' });
     } },
   { id: 'wrist', name: 'The wrist rolls in place', dur: 5.5, view: [392, 376, 260, 180], holes: [[498, 424, 112, 64]], arm: .7, skel: 1, target: null,
     shot: near([.335, 0, .266], .105, -132, 14),
     q: t => [...Q0.slice(0, 4), 1.25 * Math.sin(Math.max(0, t - .7) * 1.9)],
     draw(i, k, t) { for (const s of [0, Math.PI]) i.path(arc(k.p[5], unit(cross(k.axes[4], Y)), Y, .034, s + .5, s + 2.3), { w: 3.4, heads: 'both', p: on(t, .3), key: `roll${s}` }); i.pulse(k.p[6], (t - 1.2) % 2 / 1.2); } },
-  { id: 'side', name: 'Side view: link lengths', dur: 8.5, view: [226, 536, 320, 262], holes: [[238, 546, 278, 244]], arm: .42, skel: 1, target: T, shot: SIDE, q: () => Q0,
+  { id: 'side', name: 'Side view: link lengths', dur: 8.5, view: [226, 536, 320, 262], holes: [[228, 546, 288, 244]], arm: .42, skel: 1, target: T, shot: SIDE, q: () => Q0,
     draw(i, k, t) {
       i.arrow(GROUND, add(GROUND, Z, .26), { c: C.green, w: 3, p: on(t, .3), key: 'z' }); i.arrow(GROUND, add(GROUND, X, .345), { c: C.green, w: 3, p: on(t, .6), key: 'x' });
       i.dotted([k.p[6][0], 0, 0], k.p[6], { c: C.purple, p: 1, a: on(t, 1.1), key: 'drop' });

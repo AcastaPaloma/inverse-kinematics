@@ -1,7 +1,9 @@
 # Inverse kinematics, drawn
 
 Served at [kuant.space/inverse-kinematics](https://www.kuant.space/inverse-kinematics/). The right panel is
-`assets/visuals.svg`, the Excalidraw export, untouched. The left panel is an SO-101 that acts out the highlighted part.
+`assets/visuals.svg`, the Excalidraw export with a few corrections made directly in the SVG (the λ² in the derivative
+line, two labels in 2c, the 0 to 4095 encoder range, and the y axes, which now follow the right-hand rule like
+`kinematics.py`). Carry those over to the Excalidraw file before exporting it again. The left panel is an SO-101 that acts out the highlighted part.
 The portfolio copies this folder from `main` on every build.
 
 ```bash
